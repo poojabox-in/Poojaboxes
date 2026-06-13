@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoojaBox — Something Sacred is Coming</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --saffron: #E8641A;
+  --deep-red: #7A1212;
+  --gold: #C9922A;
+  --gold-light: #F2D384;
+  --cream: #FDF6EC;
+  --dark: #0E0804;
+  --dark2: #1A0E06;
+  --muted: rgba(255,255,255,0.5);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── AMBIENT BACKGROUND ── */
+.bg-glow {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(232,100,26,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(138,26,26,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 80% 60%, rgba(201,146,42,0.08) 0%, transparent 60%);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(201,146,42,0.15);
+  background: rgba(14,8,4,0.8);
+  backdrop-filter: blur(16px);
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: -0.3px;
+}
+.logo span { color: var(--saffron); }
+.nav-badge {
+  background: rgba(232,100,26,0.2);
+  border: 1px solid rgba(232,100,26,0.4);
+  color: var(--saffron);
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 6px 14px; border-radius: 20px;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+}
+
+/* Floating diyas */
+.diya-float {
+  position: absolute;
+  font-size: 28px;
+  animation: diya-drift linear infinite;
+  pointer-events: none;
+  opacity: 0;
+}
+@keyframes diya-drift {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-120px) rotate(20deg); opacity: 0; }
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--saffron);
+  margin-bottom: 28px;
+  border: 1px solid rgba(232,100,26,0.3);
+  padding: 8px 20px; border-radius: 20px;
+  background: rgba(232,100,26,0.08);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 8vw, 88px);
+  line-height: 1.05;
+  font-weight: 700;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #F2D384 0%, #E8641A 50%, #F2D384 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero-sub {
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 16px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+.hero-desc {
+  font-size: 15px; color: var(--muted); line-height: 1.7;
+  max-width: 480px; margin: 0 auto 52px;
+}
+
+/* ── COUNTDOWN ── */
+.countdown-wrap {
+  display: flex; gap: 24px; justify-content: center;
+  margin-bottom: 52px; flex-wrap: wrap;
+}
+.count-block {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 72px;
+}
+.count-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px; font-weight: 700; line-height: 1;
+  color: var(--gold-light);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,146,42,0.3);
+  border-radius: 10px;
+  padding: 12px 20px;
+  min-width: 80px; text-align: center;
+}
+.count-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+  margin-top: 8px;
+}
+.count-sep {
+  font-size: 40px; color: var(--saffron); align-self: flex-start;
+  padding-top: 20px; font-weight: 300;
+}
+
+/* ── PRE-ORDER FORM ── */
+.preorder-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,146,42,0.25);
+  border-radius: 16px;
+  padding: 36px 40px;
+  max-width: 480px; width: 100%;
+  margin: 0 auto;
+  backdrop-filter: blur(8px);
+}
+.preorder-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; margin-bottom: 8px; color: var(--gold-light);
+}
+.preorder-box p {
+  font-size: 13px; color: var(--muted); margin-bottom: 24px; line-height: 1.6;
+}
+
+.input-row { display: flex; gap: 10px; margin-bottom: 12px; }
+.input-row input, .preorder-box input, .preorder-box select {
+  flex: 1; width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(201,146,42,0.2);
+  border-radius: 8px;
+  padding: 13px 16px;
+  color: white; font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s;
+  margin-bottom: 12px;
+}
+.input-row input { margin-bottom: 0; }
+.preorder-box input::placeholder, .preorder-box select::placeholder { color: rgba(255,255,255,0.3); }
+.preorder-box input:focus, .preorder-box select:focus { outline: none; border-color: var(--saffron); }
+.preorder-box select { color: rgba(255,255,255,0.6); }
+.preorder-box select option { background: #1A0E06; color: white; }
+
+.btn-preorder {
+  width: 100%;
+  background: linear-gradient(135deg, var(--saffron), var(--deep-red));
+  color: white; border: none;
+  padding: 16px; border-radius: 8px;
+  font-size: 16px; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.3px;
+  transition: opacity 0.2s, transform 0.15s;
+  margin-top: 4px;
+}
+.btn-preorder:hover { opacity: 0.9; transform: translateY(-1px); }
+
+.privacy-note {
+  font-size: 11px; color: rgba(255,255,255,0.3);
+  margin-top: 14px; text-align: center; line-height: 1.5;
+}
+
+/* counter pill */
+.counter-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,100,26,0.15);
+  border: 1px solid rgba(232,100,26,0.3);
+  border-radius: 20px; padding: 8px 18px;
+  font-size: 13px; color: var(--saffron);
+  font-weight: 600; margin-bottom: 32px;
+}
+.pulse-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--saffron);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ── WHAT'S INSIDE ── */
+.inside-section {
+  position: relative; z-index: 1;
+  padding: 100px 48px;
+  text-align: center;
+  border-top: 1px solid rgba(201,146,42,0.1);
+}
+.section-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--saffron); margin-bottom: 16px;
+}
+.inside-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 48px);
+  color: var(--gold-light); margin-bottom: 16px;
+}
+.inside-section > p {
+  color: var(--muted); font-size: 15px; max-width: 440px;
+  margin: 0 auto 60px; line-height: 1.7;
+}
+
+.boxes-row {
+  display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+}
+.box-tile {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,146,42,0.2);
+  border-radius: 14px; padding: 28px 24px;
+  width: 200px; text-align: center;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  cursor: default;
+}
+.box-tile:hover {
+  border-color: var(--saffron);
+  background: rgba(232,100,26,0.08);
+  transform: translateY(-4px);
+}
+.box-tile.highlight { border-color: var(--gold); background: rgba(201,146,42,0.08); }
+.tile-icon { font-size: 40px; margin-bottom: 14px; }
+.tile-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--gold-light); margin-bottom: 6px;
+}
+.tile-price { font-size: 20px; font-weight: 700; color: var(--saffron); margin-bottom: 8px; }
+.tile-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.early-tag {
+  display: inline-block;
+  background: rgba(201,146,42,0.2); color: var(--gold-light);
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+  margin-top: 10px; border: 1px solid rgba(201,146,42,0.3);
+}
+
+/* ── WHY ── */
+.why-section {
+  position: relative; z-index: 1;
+  padding: 80px 48px;
+  border-top: 1px solid rgba(201,146,42,0.1);
+  max-width: 900px; margin: 0 auto;
+}
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px; margin-top: 48px;
+}
+.why-item { text-align: center; }
+.why-icon { font-size: 32px; margin-bottom: 14px; }
+.why-item h4 { font-size: 15px; font-weight: 600; color: var(--gold-light); margin-bottom: 6px; }
+.why-item p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ── SOCIAL ── */
+.social-section {
+  position: relative; z-index: 1;
+  padding: 60px 48px;
+  text-align: center;
+  border-top: 1px solid rgba(201,146,42,0.1);
+}
+.social-section p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+.social-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.social-btn {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px; padding: 12px 24px;
+  color: white; text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+}
+.social-btn:hover { background: rgba(232,100,26,0.15); border-color: var(--saffron); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  padding: 32px 48px;
+  border-top: 1px solid rgba(201,146,42,0.1);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+footer .logo { font-size: 18px; }
+footer p { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+/* ── SUCCESS STATE ── */
+.success-msg {
+  display: none;
+  text-align: center; padding: 32px;
+}
+.success-msg .big-icon { font-size: 56px; margin-bottom: 16px; }
+.success-msg h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; color: var(--gold-light); margin-bottom: 10px;
+}
+.success-msg p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+@media (max-width: 640px) {
+  nav { padding: 16px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  .preorder-box { padding: 28px 20px; }
+  .inside-section, .why-section, .social-section { padding: 60px 20px; }
+  .count-num { font-size: 36px; padding: 10px 14px; min-width: 60px; }
+  footer { padding: 24px 20px; flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- Floating diyas -->
+<div class="diya-float" style="left:8%;animation-duration:12s;animation-delay:0s;font-size:20px">🪔</div>
+<div class="diya-float" style="left:25%;animation-duration:16s;animation-delay:3s;font-size:16px">✨</div>
+<div class="diya-float" style="left:50%;animation-duration:14s;animation-delay:1s;font-size:24px">🪔</div>
+<div class="diya-float" style="left:70%;animation-duration:18s;animation-delay:5s;font-size:18px">🌸</div>
+<div class="diya-float" style="left:88%;animation-duration:13s;animation-delay:2s;font-size:20px">🪔</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Pooja<span>Box</span></div>
+  <div class="nav-badge">🪔 Launching Soon</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">🙏 India's first puja kit delivery</div>
+
+  <h1>Sacred.<br><em>Simplified.</em></h1>
+  <div class="hero-sub">Everything for your puja — in one beautiful box.</div>
+  <p class="hero-desc">No more running to 10 different shops before every puja. We pack it all — fresh, complete, delivered to your door anywhere in India and worldwide.</p>
+
+  <!-- Countdown -->
+  <div class="countdown-wrap">
+    <div class="count-block">
+      <div class="count-num" id="days">07</div>
+      <div class="count-label">Days</div>
+    </div>
+    <div class="count-sep">:</div>
+    <div class="count-block">
+      <div class="count-num" id="hours">00</div>
+      <div class="count-label">Hours</div>
+    </div>
+    <div class="count-sep">:</div>
+    <div class="count-block">
+      <div class="count-num" id="mins">00</div>
+      <div class="count-label">Mins</div>
+    </div>
+    <div class="count-sep">:</div>
+    <div class="count-block">
+      <div class="count-num" id="secs">00</div>
+      <div class="count-label">Secs</div>
+    </div>
+  </div>
+
+  <!-- Live counter -->
+  <div class="counter-pill">
+    <div class="pulse-dot"></div>
+    <span id="preorder-count">47</span> people have pre-ordered
+  </div>
+
+  <!-- Pre-order form -->
+  <div class="preorder-box" id="form-wrap">
+    <h3>Reserve your box now</h3>
+    <p>Pre-order at a special early price. We pack and ship the moment we launch — you pay nothing until then.</p>
+
+    <div class="input-row">
+      <input type="text" id="name" placeholder="Your name" />
+      <input type="text" id="phone" placeholder="WhatsApp number" />
+    </div>
+    <select id="box-type">
+      <option value="" disabled selected>Which box do you want?</option>
+      <option>🪔 Basic Puja Box — ₹499 (Early Bird ₹399 / Pre-launch ₹349)</option>
+      <option>🛕 Complete Puja Box — ₹799 (Early Bird ₹699 / Pre-launch ₹649)</option>
+      <option>🎆 Festival Box — ₹1,099 (Early Bird ₹999 / Pre-launch ₹949)</option>
+      <option>✨ Premium Gift Box — ₹1,599 (Early Bird ₹1,499 / Pre-launch ₹1,399)</option>
+    </select>
+    <input type="text" id="city" placeholder="Your city / country (e.g. Mumbai, or USA)" />
+
+    <button class="btn-preorder" onclick="submitPreorder()">🙏 Reserve My Box — Free to Pre-order</button>
+    <p class="privacy-note">No payment now. We'll WhatsApp you when we launch with your confirmed price. Zero spam, ever.</p>
+  </div>
+
+  <!-- Success state -->
+  <div class="success-msg" id="success-msg">
+    <div class="big-icon">🙏</div>
+    <h3>You're on the list!</h3>
+    <p>We'll WhatsApp you the moment PoojaBox launches.<br>Your early-bird price is locked in.<br><br><strong style="color:var(--gold-light)">Share this page</strong> — help us go viral before launch!</p>
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="https://wa.me/?text=🪔 PoojaBox is launching soon — everything for your puja in one box! Pre-order free: poojabox.in" target="_blank" class="social-btn">💬 Share on WhatsApp</a>
+      <a href="https://www.instagram.com/" target="_blank" class="social-btn">📸 Follow on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="inside-section">
+  <div class="section-tag">Our Boxes</div>
+  <h2>Every puja, perfectly packed</h2>
+  <p>Four boxes for every occasion — from everyday worship to grand festival celebrations.</p>
+
+  <div class="boxes-row">
+    <div class="box-tile">
+      <div class="tile-icon">🪔</div>
+      <div class="tile-name">Basic</div>
+      <div class="tile-price">₹499</div>
+      <div class="tile-desc">Everyday puja essentials. Agarbatti, diya, kumkum, camphor & more.</div>
+      <div class="early-tag" style="display:block;margin-bottom:6px">🐦 Early Bird ₹399</div>
+      <div class="early-tag" style="background:rgba(232,100,26,0.2);border-color:rgba(232,100,26,0.4);color:#E8641A">⚡ Pre-launch ₹349</div>
+    </div>
+    <div class="box-tile highlight">
+      <div class="tile-icon">🛕</div>
+      <div class="tile-name">Complete</div>
+      <div class="tile-price">₹799</div>
+      <div class="tile-desc">Full ritual kit with prasad, kalash, flowers, moli & all essentials.</div>
+      <div class="early-tag" style="display:block;margin-bottom:6px">🐦 Early Bird ₹699</div>
+      <div class="early-tag" style="background:rgba(232,100,26,0.2);border-color:rgba(232,100,26,0.4);color:#E8641A">⚡ Pre-launch ₹649</div>
+    </div>
+    <div class="box-tile">
+      <div class="tile-icon">🎆</div>
+      <div class="tile-name">Festival</div>
+      <div class="tile-price">₹1,099</div>
+      <div class="tile-desc">Seasonal kits for Diwali, Navratri, Ganesh Chaturthi & more.</div>
+      <div class="early-tag" style="display:block;margin-bottom:6px">🐦 Early Bird ₹999</div>
+      <div class="early-tag" style="background:rgba(232,100,26,0.2);border-color:rgba(232,100,26,0.4);color:#E8641A">⚡ Pre-launch ₹949</div>
+    </div>
+    <div class="box-tile">
+      <div class="tile-icon">✨</div>
+      <div class="tile-name">Premium</div>
+      <div class="tile-price">₹1,599</div>
+      <div class="tile-desc">Gift-ready box with premium items, personalised note & gold packaging.</div>
+      <div class="early-tag" style="display:block;margin-bottom:6px">🐦 Early Bird ₹1,499</div>
+      <div class="early-tag" style="background:rgba(232,100,26,0.2);border-color:rgba(232,100,26,0.4);color:#E8641A">⚡ Pre-launch ₹1,399</div>
+    </div>
+  </div>
+
+  <!-- Pricing legend -->
+  <div style="margin-top:40px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.6)">
+      <span style="font-size:16px">🏷️</span> <strong style="color:white">Regular price</strong> — after launch
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.6)">
+      <span style="font-size:16px">🐦</span> <strong style="color:var(--gold-light)">Early Bird</strong> — pre-order before launch
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.6)">
+      <span style="font-size:16px">⚡</span> <strong style="color:var(--saffron)">Pre-launch</strong> — order before delivery deadline
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section">
+  <div style="text-align:center">
+    <div class="section-tag">Why PoojaBox</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,38px);color:var(--gold-light);margin-bottom:8px">Stop the last-minute rush</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-icon">🛒</div>
+      <h4>One order, everything included</h4>
+      <p>Every item needed for your puja in a single box. Nothing missing, nothing forgotten.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">✅</div>
+      <h4>Quality you can trust</h4>
+      <p>Fresh items sourced from trusted wholesale markets. Packed carefully for every order.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🌍</div>
+      <h4>Ships worldwide</h4>
+      <p>Indians abroad finally have a solution. We ship to the US, UK, Canada, UAE and more.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon">🎁</div>
+      <h4>Beautiful packaging</h4>
+      <p>Premium boxes that feel like a gift. Perfect for giving to family and friends.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="why-section" style="border-top:1px solid rgba(201,146,42,0.1);padding-top:80px">
+  <div style="text-align:center;margin-bottom:48px">
+    <div class="section-tag">Delivery</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,38px);color:var(--gold-light);margin-bottom:8px">When will it reach you?</h2>
+    <p style="color:var(--muted);font-size:15px;max-width:420px;margin:0 auto;line-height:1.7">We deliver fast — wherever you are in India or across the world.</p>
+  </div>
+  <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;max-width:860px;margin:0 auto">
+
+    <!-- Local -->
+    <div style="background:rgba(232,100,26,0.1);border:1px solid rgba(232,100,26,0.35);border-radius:16px;padding:32px 28px;flex:1;min-width:220px;max-width:260px;text-align:center">
+      <div style="font-size:40px;margin-bottom:14px">🛵</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--saffron);margin-bottom:8px">Local City</div>
+      <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold-light);line-height:1;margin-bottom:8px">2–3 hrs</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">Hand-delivered directly to your door within the city. Same day, every time.</div>
+    </div>
+
+    <!-- Other states -->
+    <div style="background:rgba(201,146,42,0.08);border:1px solid rgba(201,146,42,0.3);border-radius:16px;padding:32px 28px;flex:1;min-width:220px;max-width:260px;text-align:center">
+      <div style="font-size:40px;margin-bottom:14px">📦</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Other States</div>
+      <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold-light);line-height:1;margin-bottom:8px">3–5 days</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">Pan-India courier delivery. Carefully packed so everything arrives safe and intact.</div>
+    </div>
+
+    <!-- International -->
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px 28px;flex:1;min-width:220px;max-width:260px;text-align:center">
+      <div style="font-size:40px;margin-bottom:14px">✈️</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px">Worldwide</div>
+      <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold-light);line-height:1;margin-bottom:8px">14 days</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.6">US, UK, Canada, UAE & more. Order at least 14 days before your puja date.</div>
+    </div>
+
+  </div>
+  <p style="text-align:center;margin-top:32px;font-size:13px;color:rgba(255,255,255,0.3)">💡 Planning a festival puja? Order early — we'll remind you on WhatsApp.</p>
+</section>
+
+<!-- SOCIAL -->
+<section class="social-section">
+  <div class="section-tag">Follow Us</div>
+  <p>Follow for launch updates, festival reminders & behind-the-scenes content</p>
+  <div class="social-links">
+    <a href="#" class="social-btn">📸 Instagram @PoojaBox</a>
+    <a href="https://wa.me/919327070874" target="_blank" class="social-btn">💬 WhatsApp Updates</a>
+    <a href="#" class="social-btn">🔍 Google Business</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section style="position:relative;z-index:1;padding:80px 48px;border-top:1px solid rgba(201,146,42,0.1);text-align:center">
+  <div class="section-tag">Contact Us</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,36px);color:var(--gold-light);margin-bottom:12px">We're here to help 🙏</h2>
+  <p style="color:var(--muted);font-size:15px;max-width:420px;margin:0 auto 48px;line-height:1.7">Questions about your order, delivery, or anything else — reach us anytime.</p>
+
+  <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;max-width:700px;margin:0 auto">
+
+    <!-- Phone / WhatsApp -->
+    <div style="background:rgba(232,100,26,0.1);border:1px solid rgba(232,100,26,0.3);border-radius:14px;padding:28px 32px;flex:1;min-width:200px;max-width:220px">
+      <div style="font-size:36px;margin-bottom:12px">📲</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--saffron);margin-bottom:8px">Call / WhatsApp</div>
+      <a href="https://wa.me/919327070874" target="_blank" style="font-size:17px;font-weight:600;color:var(--gold-light);text-decoration:none;display:block;margin-bottom:6px">+91 93270 70874</a>
+      <div style="font-size:12px;color:var(--muted)">Mon–Sun · 9am–9pm IST</div>
+    </div>
+
+    <!-- Email -->
+    <div style="background:rgba(201,146,42,0.08);border:1px solid rgba(201,146,42,0.25);border-radius:14px;padding:28px 32px;flex:1;min-width:200px;max-width:220px">
+      <div style="font-size:36px;margin-bottom:12px">✉️</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Email & Complaints</div>
+      <a href="mailto:poojaboxes.in@gmail.com" style="font-size:14px;font-weight:600;color:var(--gold-light);text-decoration:none;display:block;margin-bottom:6px;word-break:break-all">poojaboxes.in@gmail.com</a>
+      <div style="font-size:12px;color:var(--muted)">Reply within 24 hours</div>
+    </div>
+
+    <!-- WhatsApp direct -->
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:28px 32px;flex:1;min-width:200px;max-width:220px">
+      <div style="font-size:36px;margin-bottom:12px">💬</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:8px">Quick Order</div>
+      <a href="https://wa.me/919327070874?text=Hi! I want to pre-order a PoojaBox 🪔" target="_blank" style="font-size:14px;font-weight:600;color:var(--gold-light);text-decoration:none;display:block;margin-bottom:6px">Message us on WhatsApp</a>
+      <div style="font-size:12px;color:var(--muted)">Fastest way to order</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Pooja<span>Box</span></div>
+  <p>Launching soon · India 🇮🇳 · Ships Worldwide</p>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+    <a href="tel:+919327070874" style="color:rgba(255,255,255,0.4);font-size:12px;text-decoration:none">📲 +91 93270 70874</a>
+    <a href="mailto:poojaboxes.in@gmail.com" style="color:rgba(255,255,255,0.4);font-size:12px;text-decoration:none">✉️ poojaboxes.in@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+// ── COUNTDOWN (7 days from now) ──
+const launch = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+function updateCountdown() {
+  const now = new Date();
+  const diff = launch - now;
+  if (diff <= 0) {
+    document.getElementById('days').textContent = '00';
+    document.getElementById('hours').textContent = '00';
+    document.getElementById('mins').textContent = '00';
+    document.getElementById('secs').textContent = '00';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('days').textContent  = String(d).padStart(2,'0');
+  document.getElementById('hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('mins').textContent  = String(m).padStart(2,'0');
+  document.getElementById('secs').textContent  = String(s).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ── LIVE COUNTER (simulated) ──
+let count = 47;
+function bumpCount() {
+  const add = Math.random() < 0.3 ? 1 : 0;
+  if (add) {
+    count++;
+    document.getElementById('preorder-count').textContent = count;
+  }
+  setTimeout(bumpCount, Math.random() * 8000 + 4000);
+}
+bumpCount();
+
+// ── PRE-ORDER SUBMIT ──
+function submitPreorder() {
+  const name  = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const box   = document.getElementById('box-type').value;
+  const city  = document.getElementById('city').value.trim();
+
+  if (!name || !phone || !box || !city) {
+    alert('Please fill in all fields to reserve your box 🙏');
+    return;
+  }
+
+  // Increment counter
+  count++;
+  document.getElementById('preorder-count').textContent = count;
+
+  // Swap form for success
+  document.getElementById('form-wrap').style.display = 'none';
+  const s = document.getElementById('success-msg');
+  s.style.display = 'block';
+
+  // In a real setup: send to Google Sheets, Airtable, or WhatsApp API here
+  console.log('Pre-order:', { name, phone, box, city });
+}
+</script>
+</body>
+</html>
